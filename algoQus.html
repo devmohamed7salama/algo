@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAA Midterm Full Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Inter:wght@400;700&display=swap');
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        .en-text {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .answer-content {
+            display: none;
+        }
+
+        .answer-content.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-btn.active {
+            background-color: #1e40af;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="text-slate-800 pb-12">
+
+    <!-- Header -->
+    <header class="bg-indigo-900 text-white py-10 mb-8 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">بنك أسئلة خوارزميات DAA الكامل (28 سؤال)</h1>
+            <p class="text-indigo-200">اختبر نفسك أولاً قبل رؤية الحل - إعداد للميدترم</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 max-w-5xl">
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 bg-white p-2 rounded-2xl shadow-sm">
+            <button onclick="showSection('mcq')" id="btn-mcq"
+                class="tab-btn active flex-1 py-3 px-4 rounded-xl font-bold transition-all">الأسئلة الموضوعية
+                (18)</button>
+            <button onclick="showSection('essay')" id="btn-essay"
+                class="tab-btn flex-1 py-3 px-4 rounded-xl font-bold transition-all text-slate-500 hover:bg-slate-50">الأسئلة
+                المقالية (10)</button>
+            <button onclick="showSection('ai')" id="btn-ai"
+                class="tab-btn flex-1 py-3 px-4 rounded-xl font-bold transition-all text-slate-500 hover:bg-slate-50">أسئلة
+                مولدة بالذكاء الاصطناعي</button>
+        </div>
+
+        <!-- MCQ Section -->
+        <div id="section-mcq" class="space-y-6">
+            <!-- Q1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">1</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">What is the time complexity in the average case
+                            scenario for linear search?</p>
+                        <p class="text-slate-500 text-sm mb-4">ما هو تعقيد الوقت في الحالة المتوسطة للبحث الخطي؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) O(log n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) O(n²)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">C) O(n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) O(1)</div>
+                        </div>
+                        <button onclick="toggleAnswer('q1')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل والشرح</button>
+                        <div id="q1" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (C) O(n)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> في المتوسط بنحتاج نمشي على نص العناصر
+                                تقريباً، وبما إننا بنشيل الثوابت في الـ Big O، فالنتيجة O(n).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">2</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Asymptotic notation: lower bound = __, upper bound =
+                            __, tight bound = __.</p>
+                        <p class="text-slate-500 text-sm mb-4">الرموز التقاربية: الحد الأدنى = __، الأعلى = __، المحكم =
+                            __.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Omega, Big Oh, Theta</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Big Oh, Omega, Theta</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Theta, Omega, Big Oh</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Omega, Theta, Big Oh</div>
+                        </div>
+                        <button onclick="toggleAnswer('q2')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q2" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (A)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> Omega (Ω) للأقل، Big-O (O) للأعلى،
+                                Theta (Θ) للمتوسط المحكم.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">3</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Moves for 7 disks in Towers of Hanoi?</p>
+                        <p class="text-slate-500 text-sm mb-4">عدد الحركات لـ 7 أقراص في أبراج هانوي؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) 63</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="ture">B) 127</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) 255</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) 128</div>
+                        </div>
+                        <button onclick="toggleAnswer('q3')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q3" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (D) 127 حركة</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الحسبة:</b> القانون (2ⁿ - 1) يعني (2⁷ - 1) = (128
+                                - 1) = 127.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">4</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Time factor in algorithm efficiency is measured by:</p>
+                        <p class="text-slate-500 text-sm mb-4">يُقاس عامل الوقت في كفاءة الخوارزمية بـ:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) Counting the number of variables</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Measuring the code length</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">C) Counting number of key operations</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Checking the programming language</div>
+                        </div>
+                        <button onclick="toggleAnswer('q4')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q4" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (C)</p>
+                            <p class="text-slate-600 text-sm"><b>الشرح:</b> بنعد العمليات الأساسية (زي المقارنة) لأن
+                                الوقت الفعلي بيعتمد على سرعة الجهاز.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">5</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Algorithm in programming language form is called:</p>
+                        <p class="text-slate-500 text-sm mb-4">الخوارزمية لما تتكتب بلغة برمجة بتبقى:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) Pseudocode</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Flowchart</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">C) Program</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Algorithm</div>
+                        </div>
+                        <button onclick="toggleAnswer('q5')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q5" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (C) Program</p>
+                            <p class="text-slate-600 text-sm mt-1">الخوارزمية المكتوبة بلغة برمجة تسمى برنامج.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q6-Q17 Block -->
+            <!-- Q6 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">6</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Which search checks every item until match or end?</p>
+                        <p class="text-slate-500 text-sm mb-4">أي بحث بيفحص كل العناصر بالترتيب؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Linear Search</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Binary Search</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Interpolation Search</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Jump Search</div>
+                        </div>
+                        <button onclick="toggleAnswer('q6')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q6" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (A) Linear Search</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> البحث الخطي يفحص العناصر واحدة تلو
+                                الأخرى حتى يجد المطابق أو يصل إلى النهاية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">7</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Binary Search complexity (Worst Case)?</p>
+                        <p class="text-slate-500 text-sm mb-4">تعقيد البحث الثنائي في أسوأ حالة؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) O(n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">B) O(log n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) O(n log n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) O(1)</div>
+                        </div>
+                        <button onclick="toggleAnswer('q7')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q7" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (B) O(log n)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> في كل خطوة، ينقسم المصفوفة إلى نصف، لذا
+                                log n خطوات في أسوأ حالة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">8</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Linear search complexity (Best Case)?</p>
+                        <p class="text-slate-500 text-sm mb-4">تعقيد البحث الخطي في أفضل حالة؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) O(n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">B) O(1)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) O(log n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) O(n²)</div>
+                        </div>
+                        <button onclick="toggleAnswer('q8')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q8" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (B) O(1)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> إذا كان العنصر في أول موضع، يتم العثور
+                                عليه في خطوة واحدة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">9</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Interpolation search complexity (Average Case)?</p>
+                        <p class="text-slate-500 text-sm mb-4">تعقيد بحث الاستكمال (Interpolation) في الحالة المتوسطة؟
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) O(n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">B) O(log log n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) O(log n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) O(1)</div>
+                        </div>
+                        <button onclick="toggleAnswer('q9')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q9" class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (B) O(log log n)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> يستخدم تقدير الموقع بناءً على القيمة،
+                                مما يجعله أسرع من البحث الثنائي في بعض الحالات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">10</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Big-O notation represents what?</p>
+                        <p class="text-slate-500 text-sm mb-4">ماذا يمثل رمز Big-O؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Upper Bound</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Lower Bound</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Tight Bound</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Average Bound</div>
+                        </div>
+                        <button onclick="toggleAnswer('q10')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q10"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (A) Upper Bound</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> يمثل الحد الأعلى لتعقيد الخوارزمية في
+                                أسوأ حالة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q11 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">11</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Which notation finds the Tight Bound?</p>
+                        <p class="text-slate-500 text-sm mb-4">أي رمز يحدد الحد المحكم بدقة؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) Big-O</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Omega</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">C) Theta</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Little-o</div>
+                        </div>
+                        <button onclick="toggleAnswer('q11')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q11"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (C) Theta (Θ)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> يمثل الحد المحكم الذي يكون كلاً من الحد
+                                الأعلى والأدنى.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">12</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Towers of Hanoi: Move disks from X to Z using auxiliary
+                            Y. Correct sequence?</p>
+                        <p class="text-slate-500 text-sm mb-4">ترتيب خطوات هانوي لنقل n قرص؟</p>
+                        <div class="grid grid-cols-1 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) 1. Move 1 from X to Z. 2. Move (n-1) from X to Y. 3. Move (n-1)
+                                from Y to Z.</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">B) 1. Move (n-1) from X to Y. 2. Move 1 from X to Z. 3. Move (n-1)
+                                from Y to Z.</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) 1. Move (n-1) from Y to Z. 2. Move 1 from X to Z. 3. Move (n-1)
+                                from X to Y.</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) 1. Move 1 from X to Y. 2. Move (n-1) from X to Z. 3. Move 1 from
+                                Y to Z.</div>
+                        </div>
+                        <button onclick="toggleAnswer('q12')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q12"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (B)</p>
+                            <p class="text-sm">1. Move (n-1) from X to Y.<br>2. Move 1 from X to Z.<br>3. Move (n-1)
+                                from Y to Z.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">13</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Omega notation for f(x) = 2x⁴ + x³ - 4?</p>
+                        <p class="text-slate-500 text-sm mb-4">رمز أوميجا للدالة السابقة هو؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">A) Ω(x³)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">B) Ω(x⁴)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Ω(1)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Ω(x²)</div>
+                        </div>
+                        <button onclick="toggleAnswer('q13')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q13"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (B) Ω(x⁴)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> دايماً بناخد أكبر أس للحد الأدنى.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">14</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Function calling itself directly or indirectly is:</p>
+                        <p class="text-slate-500 text-sm mb-4">دالة تنادي نفسها تسمى؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Recursion</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Iteration</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Loop</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Function</div>
+                        </div>
+                        <button onclick="toggleAnswer('q14')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q14"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (A) Recursion</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> الاستدعاء الذاتي هو عندما تنادي الدالة
+                                نفسها.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">15</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Approach that begins with designing then planning...
+                        </p>
+                        <p class="text-slate-500 text-sm mb-4">النهج الذي يبدأ بالتصميم ثم التخطيط والتحليل؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Design and Analysis</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Analysis and Design</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Planning and Design</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Implementation and Testing</div>
+                        </div>
+                        <button onclick="toggleAnswer('q15')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q15"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (A) Design and Analysis</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> يبدأ بالتصميم ثم التخطيط والتحليل.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">16</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">High level description combining natural language with
+                            code conventions:</p>
+                        <p class="text-slate-500 text-sm mb-4">وصف يجمع بين اللغة الطبيعية وقواعد البرمجة؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Pseudocode</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Flowchart</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Algorithm</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Program</div>
+                        </div>
+                        <button onclick="toggleAnswer('q16')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q16"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (A) Pseudocode</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> الكود الزائف يجمع بين اللغة الطبيعية
+                                وقواعد البرمجة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q17 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-blue-100 text-blue-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">17</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Key objective when developing an algorithm?</p>
+                        <p class="text-slate-500 text-sm mb-4">الهدف الأساسي عند تطوير خوارزمية؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Minimizing time and memory consumption</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Maximizing code length</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Increasing complexity</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Using more variables</div>
+                        </div>
+                        <button onclick="toggleAnswer('q17')"
+                            class="text-indigo-600 text-sm font-bold flex items-center gap-1"><i class="fas fa-key"></i>
+                            إظهار الحل</button>
+                        <div id="q17"
+                            class="answer-content mt-4 p-4 bg-green-50 rounded-xl border-r-4 border-green-500">
+                            <p class="font-bold text-green-800">الإجابة: (A)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> تقليل الوقت واستهلاك الذاكرة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q18 -->
+            <div class="bg-indigo-50 p-6 rounded-2xl shadow-sm border border-indigo-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-indigo-200 text-indigo-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">18</span>
+                    <div class="w-full">
+                        <p class="en-text font-bold text-lg">App: Binary Search in [21, 36, 45, 49, 50, 57, 60] for
+                            Key=36.</p>
+                        <p class="text-slate-500 text-sm mb-4">تطبيق البحث الثنائي لإيجاد رقم 36.</p>
+                        <button onclick="toggleAnswer('q18')"
+                            class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold">حل المسألة خطوة
+                            بخطوة</button>
+                        <div id="q18" class="answer-content mt-4 p-4 bg-white rounded-xl shadow-inner border">
+                            <p class="text-sm">1. Mid = (0+6)/2 = 3. A[3] = 49. (36 < 49) &rarr; Right=2.<br>2. Mid =
+                                    (0+2)/2 = 1. A[1] = 36. <b>Found!</b></p>
+                            <p class="text-green-600 font-bold mt-2">تم العثور في خطوتين فقط.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Essay Section (Hidden by default) -->
+        <div id="section-essay" class="tab-content hidden space-y-8">
+            <!-- Essay 1 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">1. Define algorithm and essential
+                    characteristics of a Valid program.</h3>
+                <p class="text-slate-500 mb-6 italic">عرف الخوارزمية واذكر خصائص البرنامج الصحيح.</p>
+                <button onclick="toggleAnswer('e1')"
+                    class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة
+                    والترجمة</button>
+                <div id="e1" class="answer-content mt-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="en-text bg-slate-50 p-4 rounded-xl text-sm leading-relaxed">
+                            <b>Definition:</b> Finite sequence of well-defined instructions to solve a problem.<br>
+                            <b>Characteristics:</b> Input, Output, Finiteness, Definiteness, Effectiveness.
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl text-sm">
+                            <b>الترجمة والشرح:</b> الخوارزمية خطوات محددة لحل مشكلة. خصائصها: مدخلات، مخرجات، لازم تخلص
+                            (Finiteness)، تعليمات واضحة (Definiteness)، وخطوات قابلة للتنفيذ (Effectiveness).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Essay 2 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">2. Differentiate between an algorithm and a
+                    program.</h3>
+                <p class="text-slate-500 mb-6 italic">الفرق بين الخوارزمية والبرنامج.</p>
+                <button onclick="toggleAnswer('e2')"
+                    class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة
+                    والترجمة</button>
+                <div id="e2" class="answer-content mt-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="en-text bg-slate-50 p-4 rounded-xl text-sm">
+                            <b>Algorithm:</b> Abstract logical steps. Language independent. MUST be finite. <br>
+                            <b>Program:</b> Implementation in code. Can be infinite (like OS).
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl text-sm">
+                            <b>الزتونة:</b> الخوارزمية فكرة ولازم تنتهي. البرنامج كود وممكن ميفصلش زي الويندوز.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Essay 3 -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">3. Explain common complexity classes
+                    (Ascending).</h3>
+                <p class="text-slate-500 mb-6 italic">شرح فئات التعقيد بترتيب تصاعدي.</p>
+                <button onclick="toggleAnswer('e3')"
+                    class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                <div id="e3" class="answer-content mt-6">
+                    <div class="en-text bg-slate-900 text-green-400 p-4 rounded-xl font-mono text-center">
+                        O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) </div>
+                            <p class="mt-4 text-sm text-slate-600 bg-yellow-50 p-3 rounded"><b>ملاحظة:</b> من الأسرع
+                                (O(1)) إلى الأبطأ (O(2ⁿ)).</p>
+                    </div>
+                </div>
+
+                <!-- Essay 4-10 Placeholder (Full Content) -->
+                <!-- Essay 4 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">4. Describe Big-O, Omega, and Theta
+                        notations.</h3>
+                    <p class="text-slate-500 mb-6 italic">اشرح الفرق بين الرموز الثلاثة.</p>
+                    <button onclick="toggleAnswer('e4')"
+                        class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                    <div id="e4" class="answer-content mt-6 text-sm space-y-2">
+                        <p><b>Big-O (O):</b> Upper Bound. Maximum time (Worst case).</p>
+                        <p><b>Omega (Ω):</b> Lower Bound. Minimum time (Best case).</p>
+                        <p><b>Theta (Θ):</b> Tight Bound. Exact range (Average case).</p>
+                    </div>
+                </div>
+
+                <!-- Essay 5 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">5. What is the Master Theorem used for?
+                    </h3>
+                    <p class="text-slate-500 mb-6 italic">في ماذا تستخدم نظرية Master؟</p>
+                    <button onclick="toggleAnswer('e5')"
+                        class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                    <div id="e5" class="answer-content mt-6 bg-slate-50 p-4 rounded-xl text-sm">
+                        Used to solve recurrence relations of the form <b>T(n) = aT(n/b) + f(n)</b>, especially in
+                        Divide and Conquer algorithms.
+                    </div>
+                </div>
+
+                <!-- Essay 6 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">6. Compare Linear and Binary Search.</h3>
+                    <p class="text-slate-500 mb-6 italic">قارن بين البحث الخطي والثنائي.</p>
+                    <button onclick="toggleAnswer('e6')"
+                        class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                    <div id="e6" class="answer-content mt-6 overflow-x-auto">
+                        <table class="w-full text-xs text-left border">
+                            <tr class="bg-slate-100">
+                                <th class="p-2 border">Feature</th>
+                                <th class="p-2 border">Linear Search</th>
+                                <th class="p-2 border">Binary Search</th>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border">Data Order</td>
+                                <td class="p-2 border">Unsorted/Sorted</td>
+                                <td class="p-2 border">Sorted ONLY</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border">Complexity</td>
+                                <td class="p-2 border">O(n)</td>
+                                <td class="p-2 border">O(log n)</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Essay 7 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">7. Explain Interpolation Search concept.
+                    </h3>
+                    <p class="text-slate-500 mb-6 italic">اشرح فكرة بحث الاستكمال.</p>
+                    <button onclick="toggleAnswer('e7')"
+                        class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                    <div id="e7" class="answer-content mt-6 bg-slate-50 p-4 rounded-xl text-sm">
+                        It works like searching in a dictionary; it predicts the position of the key based on its value
+                        relative to the range of elements. Works best on <b>uniformly distributed</b> sorted arrays.
+                    </div>
+                </div>
+
+                <!-- Essay 8 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">8. What is a Recursive Case and a Base
+                        Case?</h3>
+                    <p class="text-slate-500 mb-6 italic">ما هي الحالة الأساسية والحالة المتكررة؟</p>
+                    <button onclick="toggleAnswer('e8')"
+                        class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                    <div id="e8" class="answer-content mt-6 space-y-2 text-sm">
+                        <p><b>Base Case:</b> The condition that stops the recursion (simplest form).</p>
+                        <p><b>Recursive Case:</b> The step where the function calls itself with a smaller input.</p>
+                    </div>
+                </div>
+
+                <!-- Essay 9 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">9. Advantages of studying algorithms?</h3>
+                    <p class="text-slate-500 mb-6 italic">مميزات دراسة الخوارزميات؟</p>
+                    <button onclick="toggleAnswer('e9')"
+                        class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                    <div id="e9" class="answer-content mt-6 bg-slate-50 p-4 rounded-xl text-sm">
+                        Improves problem-solving skills, helps write efficient code, and provides tools to evaluate
+                        different solutions for the same problem.
+                    </div>
+                </div>
+
+                <!-- Essay 10 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h3 class="en-text text-xl font-bold border-b pb-4 mb-4">10. Draw or write a pseudocode for finding
+                        if 'a' is divisible by 'b'.</h3>
+                    <p class="text-slate-500 mb-6 italic">اكتب كود زائف لمعرفة قابلية القسمة.</p>
+                    <button onclick="toggleAnswer('e10')"
+                        class="bg-slate-800 text-white px-6 py-2 rounded-xl font-bold text-sm">إظهار الإجابة</button>
+                    <div id="e10" class="answer-content mt-6 bg-slate-900 text-white p-6 rounded-xl font-mono text-sm">
+                        BEGIN<br>
+                        &nbsp;&nbsp;INPUT a, b<br>
+                        &nbsp;&nbsp;IF (a % b == 0) THEN<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;OUTPUT "Divisible"<br>
+                        &nbsp;&nbsp;ELSE<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;OUTPUT "Not Divisible"<br>
+                        END
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Generated Questions Section (Hidden by default) -->
+        <div id="section-ai" class="tab-content hidden space-y-6">
+            <!-- AI Q1 -->
+            <div class="bg-purple-50 p-6 rounded-2xl shadow-sm border border-purple-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-purple-200 text-purple-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">AI1</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">What is the worst-case time complexity of QuickSort?
+                        </p>
+                        <p class="text-slate-500 text-sm mb-4">ما هو تعقيد الوقت في أسوأ حالة لخوارزمية QuickSort؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) O(n²)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) O(n log n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) O(n)</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) O(log n)</div>
+                        </div>
+                        <button onclick="toggleAnswer('ai1')"
+                            class="text-purple-600 text-sm font-bold flex items-center gap-1"><i
+                                class="fas fa-robot"></i> إظهار الحل</button>
+                        <div id="ai1"
+                            class="answer-content mt-4 p-4 bg-purple-50 rounded-xl border-r-4 border-purple-500">
+                            <p class="font-bold text-purple-800">الإجابة: (A) O(n²)</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> في أسوأ حالة عندما يكون المحور الأسوأ،
+                                يصبح O(n²).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Q2 -->
+            <div class="bg-purple-50 p-6 rounded-2xl shadow-sm border border-purple-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-purple-200 text-purple-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">AI2</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">Which data structure uses LIFO (Last In First Out)?</p>
+                        <p class="text-slate-500 text-sm mb-4">أي هيكل بيانات يستخدم LIFO؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Stack</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Queue</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Array</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Linked List</div>
+                        </div>
+                        <button onclick="toggleAnswer('ai2')"
+                            class="text-purple-600 text-sm font-bold flex items-center gap-1"><i
+                                class="fas fa-robot"></i> إظهار الحل</button>
+                        <div id="ai2"
+                            class="answer-content mt-4 p-4 bg-purple-50 rounded-xl border-r-4 border-purple-500">
+                            <p class="font-bold text-purple-800">الإجابة: (A) Stack</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> المكدس يتبع LIFO، آخر ما دخل أول ما
+                                يخرج.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Q3 -->
+            <div class="bg-purple-50 p-6 rounded-2xl shadow-sm border border-purple-200">
+                <div class="flex gap-4">
+                    <span
+                        class="bg-purple-200 text-purple-700 w-8 h-8 flex items-center justify-center rounded-lg font-bold shrink-0">AI3</span>
+                    <div class="w-full">
+                        <p class="en-text font-semibold text-lg">What does BFS stand for in graph algorithms?</p>
+                        <p class="text-slate-500 text-sm mb-4">ماذا يعني BFS في خوارزميات الرسوم البيانية؟</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="true">A) Breadth-First Search</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">B) Best-First Search</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">C) Binary-First Search</div>
+                            <div class="option en-text border p-2 rounded-lg text-sm cursor-pointer hover:bg-slate-50"
+                                data-correct="false">D) Basic-First Search</div>
+                        </div>
+                        <button onclick="toggleAnswer('ai3')"
+                            class="text-purple-600 text-sm font-bold flex items-center gap-1"><i
+                                class="fas fa-robot"></i> إظهار الحل</button>
+                        <div id="ai3"
+                            class="answer-content mt-4 p-4 bg-purple-50 rounded-xl border-r-4 border-purple-500">
+                            <p class="font-bold text-purple-800">الإجابة: (A) Breadth-First Search</p>
+                            <p class="text-slate-600 text-sm mt-1"><b>الشرح:</b> البحث أولاً في العرض يزور العقد
+                                المجاورة أولاً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function toggleAnswer(id) {
+                const content = document.getElementById(id);
+                content.classList.toggle('show');
+            }
+
+            function showSection(section) {
+                const mcqSec = document.getElementById('section-mcq');
+                const essaySec = document.getElementById('section-essay');
+                const aiSec = document.getElementById('section-ai');
+                const mcqBtn = document.getElementById('btn-mcq');
+                const essayBtn = document.getElementById('btn-essay');
+                const aiBtn = document.getElementById('btn-ai');
+
+                // Hide all sections
+                mcqSec.classList.add('hidden');
+                essaySec.classList.add('hidden');
+                aiSec.classList.add('hidden');
+
+                // Remove active from all buttons
+                mcqBtn.classList.remove('active');
+                essayBtn.classList.remove('active');
+                aiBtn.classList.remove('active');
+                mcqBtn.classList.add('text-slate-500');
+                essayBtn.classList.add('text-slate-500');
+                aiBtn.classList.add('text-slate-500');
+
+                if (section === 'mcq') {
+                    mcqSec.classList.remove('hidden');
+                    mcqBtn.classList.add('active');
+                    mcqBtn.classList.remove('text-slate-500');
+                } else if (section === 'essay') {
+                    essaySec.classList.remove('hidden');
+                    essayBtn.classList.add('active');
+                    essayBtn.classList.remove('text-slate-500');
+                } else if (section === 'ai') {
+                    aiSec.classList.remove('hidden');
+                    aiBtn.classList.add('active');
+                    aiBtn.classList.remove('text-slate-500');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Interactive MCQ functionality
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function () {
+                    const parent = this.parentElement;
+                    const siblings = parent.querySelectorAll('.option');
+                    siblings.forEach(sib => {
+                        sib.classList.remove('bg-red-100', 'bg-green-100', 'text-red-800', 'text-green-800');
+                    });
+                    if (this.getAttribute('data-correct') === 'true') {
+                        this.classList.add('bg-green-100', 'text-green-800');
+                    } else {
+                        this.classList.add('bg-red-100', 'text-red-800');
+                    }
+                    // Show explanation
+                    const answerDiv = parent.parentElement.querySelector('.answer-content');
+                    if (answerDiv) {
+                        answerDiv.classList.add('show');
+                    }
+                });
+            });
+        </script>
+</body>
+
+</html>
